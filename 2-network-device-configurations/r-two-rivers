@@ -1,0 +1,383 @@
+
+!
+! Last configuration change at 07:26:17 UTC Wed Dec 2 2026
+!
+version 17.12
+service timestamps debug datetime msec
+service timestamps log datetime msec localtime show-timezone
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R-TWO-RIVERS
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+ip domain name westlands.com
+!
+!
+!
+!
+!
+!
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+ipv6 unicast-routing
+!
+!
+subscriber templating
+vtp version 1
+multilink bundle-name authenticated
+!
+pae
+!
+!
+crypto pki trustpoint TP-self-signed-2857182706
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2857182706
+ revocation-check none
+ rsakeypair TP-self-signed-2857182706
+ hash sha256
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha256
+!
+crypto pki trustpoint TP-self-signed-1160008943
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-1160008943
+ revocation-check none
+ rsakeypair TP-self-signed-1160008943
+ hash sha256
+!
+!
+crypto pki certificate chain TP-self-signed-2857182706
+ certificate self-signed 01
+  30820330 30820218 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  31312F30 2D060355 04030C26 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32383537 31383237 3036301E 170D3236 31313237 30363334 
+  35305A17 0D333631 31323630 36333435 305A3031 312F302D 06035504 030C2649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D32 38353731 
+  38323730 36308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 
+  0A028201 0100CD43 D6659140 94DB7655 DB857B1A 7C847A85 7F4E18D7 86112E57 
+  48F1A8F9 49096F4A 76B46CCE D6CD72CE BB036DC4 7C90FC4E 15C4EF8A 64D3B450 
+  E26090F3 1DF35C20 8BB9A621 C32E81E2 3406D5FF 5A8FE0E1 A122036E FEE0C6A2 
+  0640BC1E 95AFED1E BA9E69E7 3A31D368 14F18B30 07B22027 ECD360B6 B7CA2F10 
+  359D825C 25E919E8 CE9EFA28 C16E0FC9 190FC54D 928EECDE B1647A0E 4FACA129 
+  B99F42A2 E8491F8D 4765685E 5FF27392 68E5C4CB 01A4DD6C CE5C5BEE F0A6C112 
+  2F58BC7C D5FA6314 C046B5C7 FE8040D8 5F89D0FE 48B5D9E6 DFB3B585 06D6D494 
+  4C0723D4 C74FA0F1 A8747DBC 996F1A3D F7AB90C9 E0AA43F5 4C031E13 84966322 
+  6C5E05D0 67530203 010001A3 53305130 1D060355 1D0E0416 04148B33 A798FEDC 
+  5D42A480 4BBF5CCB C0A03016 53D3301F 0603551D 23041830 1680148B 33A798FE 
+  DC5D42A4 804BBF5C CBC0A030 1653D330 0F060355 1D130101 FF040530 030101FF 
+  300D0609 2A864886 F70D0101 0B050003 82010100 B26E1847 563492A4 99850CAD 
+  49C5452A E496E96E 26814E9F 68AB1E91 C4DEE2F7 19A24F4F A552F8B6 2C4D507D 
+  7C892E30 345A2E04 92E8ECDF D1415E3D A333A626 9742AA9E C94D24F7 AB8EE4AA 
+  64633F3A EBC6A721 2FE0610D F0B9DCEA BD69832A 4D788A88 2E3D63A4 95000544 
+  AA887523 8A432B25 E1E7BBEC AF9BF782 54E695D7 EBFA0985 33AFD63D 84799076 
+  2639C599 84749638 DB71EC4D 9035CA5D 0D8057BE 7E4963C9 FDBB3603 814ED212 
+  A6BF2746 A7BF0A3C BD821FE2 5276AC58 D358D79C 7D557FFE 400269E5 3AC256B2 
+  D30A338A C48000D5 DC9501F2 4E885EB7 C7C4712F B64D0BB9 ED303432 535225C5 
+  490066E2 FA248F3D CDDBA6BB 5DD0A7A0 519AB346
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+crypto pki certificate chain TP-self-signed-1160008943
+!
+!
+diagnostic bootup level minimal
+!
+license udi pid C8200L-1N-4T sn FGL2829LGJ3
+memory free low-watermark processor 61459
+!
+spanning-tree extend system-id
+!
+!
+username admin privilege 15 secret 9 $9$fG1zAurxRqHi7.$08w9lJTHJsk76gGtCMHS8tcS3FV3ii1Zw3GxbhCGqlY
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description loopback address
+ ip address 10.64.0.2 255.255.255.255
+ ipv6 address 2001:DB8:ACDC::2/128
+ ipv6 eigrp 100
+!
+interface GigabitEthernet0/0/0
+ description link to SW-TWO RIVERS
+ ip address 10.127.0.6 255.255.255.252
+ negotiation auto
+ ipv6 address 2001:DB8:ACDC:2::1/127
+ ipv6 eigrp 100
+!
+interface GigabitEthernet0/0/1
+ description link to R-ANDOR
+ ip address 10.127.0.10 255.255.255.252
+ negotiation auto
+ ipv6 address 2001:DB8:ACDC:3::1/127
+ ipv6 eigrp 100
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet0/0/3
+ no ip address
+ shutdown
+ negotiation auto
+!
+!
+router eigrp 100
+ network 10.64.0.2 0.0.0.0
+ network 10.127.0.4 0.0.0.3
+ network 10.127.0.8 0.0.0.3
+!
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+!
+ip ssh bulk-mode 131072
+!
+ip access-list standard LIBRENMS-SNMP
+ 10 permit 10.128.1.20
+ 20 deny   any log
+ip access-list standard SSH_MGMT_ACL
+ 10 remark Permit Management VLANs (VLAN 10) and IT Operations VLAN (VLAN 104)
+ 10 permit 10.64.0.0 0.0.0.255
+ 20 permit 10.80.0.0 0.0.0.255
+ 30 permit 10.64.2.0 0.0.0.255
+ 40 permit 10.80.2.0 0.0.0.255
+ 50 deny   any log
+!
+!
+logging facility local6
+logging source-interface Loopback0
+logging host 10.128.1.20
+ipv6 router eigrp 100
+ eigrp router-id 10.64.0.2
+!
+!
+snmp-server group librenms v3 priv 
+snmp-server group librenms-user v3 priv 
+snmp-server group LIBRENMS-GROUP v3 priv access LIBRENMS-SNMP
+snmp-server trap-source Loopback0
+snmp-server location TWO RIVERS BRANCH ROUTER
+snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
+snmp-server enable traps vrrp
+snmp-server enable traps flowmon
+snmp-server enable traps pfr
+snmp-server enable traps ds1
+snmp-server enable traps entity-perf throughput-notif
+snmp-server enable traps sdwan bfd omp system policy security
+snmp-server enable traps ds3
+snmp-server enable traps call-home message-send-fail server-fail
+snmp-server enable traps tty
+snmp-server enable traps eigrp
+snmp-server enable traps casa
+snmp-server enable traps ospf state-change
+snmp-server enable traps ospf errors
+snmp-server enable traps ospf retransmit
+snmp-server enable traps ospf lsa
+snmp-server enable traps ospf cisco-specific state-change nssa-trans-change
+snmp-server enable traps ospf cisco-specific state-change shamlink interface
+snmp-server enable traps ospf cisco-specific state-change shamlink neighbor
+snmp-server enable traps ospf cisco-specific errors
+snmp-server enable traps ospf cisco-specific retransmit
+snmp-server enable traps ospf cisco-specific lsa
+snmp-server enable traps bfd
+snmp-server enable traps cef resource-failure peer-state-change peer-fib-state-change inconsistency
+snmp-server enable traps config-copy
+snmp-server enable traps config
+snmp-server enable traps config-ctid
+snmp-server enable traps memory bufferpeak
+snmp-server enable traps fru-ctrl
+snmp-server enable traps entity
+snmp-server enable traps event-manager
+snmp-server enable traps frame-relay
+snmp-server enable traps frame-relay subif
+snmp-server enable traps hsrp
+snmp-server enable traps entity-state
+snmp-server enable traps ethernet cfm cc mep-up mep-down cross-connect loop config
+snmp-server enable traps ethernet cfm crosscheck mep-missing mep-unknown service-up
+snmp-server enable traps ether-oam
+snmp-server enable traps ethernet evc status create delete
+snmp-server enable traps entity-qfp mem-res-thresh throughput-notif
+snmp-server enable traps entity-sensor
+snmp-server enable traps flash insertion removal lowspace
+snmp-server enable traps adslline
+snmp-server enable traps vdsl2line
+snmp-server enable traps isdn call-information
+snmp-server enable traps isdn layer2
+snmp-server enable traps isdn chan-not-avail
+snmp-server enable traps isdn ietf
+snmp-server enable traps cnpd
+snmp-server enable traps srp
+snmp-server enable traps entity-diag boot-up-fail hm-test-recover hm-thresh-reached scheduled-test-fail
+snmp-server enable traps aaa_server
+snmp-server enable traps atm subif
+snmp-server enable traps bgp cbgp2
+snmp-server enable traps pim neighbor-change rp-mapping-change invalid-pim-message
+snmp-server enable traps ipmulticast
+snmp-server enable traps msdp
+snmp-server enable traps mvpn
+snmp-server enable traps rsvp
+snmp-server enable traps isis
+snmp-server enable traps dhcp
+snmp-server enable traps ip local pool
+snmp-server enable traps nhrp nhs
+snmp-server enable traps nhrp nhc
+snmp-server enable traps nhrp nhp
+snmp-server enable traps nhrp quota-exceeded
+snmp-server enable traps ospfv3 state-change
+snmp-server enable traps ospfv3 errors
+snmp-server enable traps pppoe
+snmp-server enable traps cpu threshold
+snmp-server enable traps ipsla
+snmp-server enable traps syslog
+snmp-server enable traps smart-license
+snmp-server enable traps pimstdmib neighbor-loss invalid-register invalid-join-prune rp-mapping-change interface-election
+snmp-server enable traps l2tun session
+snmp-server enable traps l2tun pseudowire status
+snmp-server enable traps l2tun tunnel
+snmp-server enable traps auth-framework sec-violation
+snmp-server enable traps c3g
+snmp-server enable traps LTE
+snmp-server enable traps pki
+snmp-server enable traps stpx inconsistency root-inconsistency loop-inconsistency
+snmp-server enable traps port-security
+snmp-server enable traps bridge newroot topologychange
+snmp-server enable traps vtp
+snmp-server enable traps vlancreate
+snmp-server enable traps vlandelete
+snmp-server enable traps alarms informational
+snmp-server enable traps bulkstat collection transfer
+snmp-server enable traps ethernet cfm alarm
+snmp-server enable traps rf
+snmp-server enable traps transceiver all
+snmp-server enable traps vrfmib vrf-up vrf-down vnet-trunk-up vnet-trunk-down
+snmp-server host 10.128.1.20 version 3 priv librenms 
+snmp ifmib ifindex persist
+!
+!
+ipv6 access-list SSH_MGMT_ACL_V6
+ sequence 10 remark Permit Management VLANs (VLAN 10) and IT Operations VLAN (VLAN 104)
+ sequence 20 permit ipv6 2001:DB8:ACDC:1010::/64 any
+ sequence 30 permit ipv6 2001:DB8:ACDC:2010::/64 any
+ sequence 40 permit ipv6 2001:DB8:ACDC:1104::/64 any
+ sequence 50 permit ipv6 2001:DB8:ACDC:2104::/64 any
+ sequence 60 deny ipv6 any any log
+!
+control-plane
+!
+banner motd 
+================================================================================
+       
+             .......::*@@@@@@@%=:..........-+@@@@@@@%+:........
+             .:.:.=%@@@@@@@@@@@@@@+:.:.::%@@@@@@@@@@@@@@+:.:.:.
+             .:.:@@@@%-.:.:.:.:+@@@@+:.@@@@@-:.:.:.:.-@@@@+:.:.
+             .:-@@@*:.:.:.:.:..:.=@@@+@@@%.:.:.:.:.:.:.:%@@@.:.
+             .-@@@=.:.:.:.:.:..:.::@@@@@*:.:.:.:.:.:.:.:.*@@@:.
+             :%@@+.:.:.:.:.:....:.:+*@@+-.:.:.:.:.:.:.:.:.%@@=.
+             -@@@-.:.:.:.:.:..:.:.==%++@=.:.:.:.:.:.:.:.:.=@@%.
+             -@@@=.:.:.:.:.:..:.:.%+%@@***-.:.:.:.:.:.:.:.=@@+:
+             :%@@*.:.:.:.:.:.:+@@+%-@@@-+%@@@@=.:.:.:.:.:.%@@=:
+             ::@@@=:.:.....:%@@@@@++@@@@**@@@@@@*.:.:.:.:*@@@:.
+             .::@@@+:.:.:.%@@@@%:-@@@%-@@@.::@@@@@-:.:.:%@@@::.
+             .:.:@@@@%=.:@@@@*:+@@@@+-@@@@@@=:-@@@@+.+@@@@+:.:.
+             .:.:.-%@@@%%@@@*@@@@@+:.%@-.*@@@@@@@@@@@@@@*:.:.:.
+             .:.:.:.:.+*@@@+@@%-=@@-.@@-.@@*=@@@@@@@@+.:.:.:.:.
+             :.:.:.:.:.=@@@:.....-*+%**++@+.:.:.:*@@@=:.:...:..
+             :.:.:.:.:.%@@@:....:++%*.::+-*-:.:.:-@@@*:.:.:.:..
+             :.:.:.:.:.+@@@::@@%%%*=+-+*+=%@@@@*=:*@@=:.:.:.:..
+             :.:.:.:.:.+@@*=..:.:.:*@::@@-:.:.:.:@@@@.:.:.:.:.:
+             :.:.:.:.:.:@@@@-.:.:.*@*.:=@*:.:.:.%@@@*.:.:.:.:.:
+             .:.:.:.:.:.:@@@@+.:..%-.:.:-@::.::%@@@*.:.:.......
+             .:.:.:.:.:.::@@@@@+.:+:.:.:.:*::%@@@@+:.:.:.:.:.:.
+             .:.:.:.:.:.:.:-@@@@@+*=.-.::*@@%@@@@:.:.:.:.:.:.:.
+             .:.:.:.:.:.:.:.:-+@@@@@@@@@@@@@@@+:.:.:.:.:.:.:.:.
+             .:.:.:.:.:.:.:.:..::-*@@@@@@%=-.:.:.:.:.:.:.:.:.:.
+
+
+********************************************************************************
+                     ANDOR AND TWO-RIVERS DOMAIN GATEWAY
+********************************************************************************
+ "The Flame of Tar Valon shines bright over the network."
+
+ Priority Access: VLAN 102 (White Tower) | VLAN 103 (Cairhien R&D)
+ Unauthorized channeling or packet injection will be logged and blackholed.
+********************************************************************************
+
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line aux 0
+line vty 0 4
+ access-class SSH_MGMT_ACL in
+ exec-timeout 30 0
+ ipv6 access-class SSH_MGMT_ACL_V6 in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class SSH_MGMT_ACL in
+ exec-timeout 30 0
+ ipv6 access-class SSH_MGMT_ACL_V6 in
+ login local
+ transport input ssh
+!
+ntp server 10.127.0.2
+!
+!
+!
+!
+!
+!
+end

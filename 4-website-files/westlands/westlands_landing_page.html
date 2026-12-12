@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Westlands.com | Realms of Andor & The Two Rivers</title>
+    <!-- Tailwind CSS -->
+    <script src="js/tailwind.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Marcellus&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        night: '#0B0D1B',
+                        'night-light': '#14182E',
+                        'night-border': '#252B48',
+                        gold: '#D4AF37',
+                        'gold-light': '#F3E5AB',
+                        'gold-dark': '#9A7B1C',
+                        parchment: '#F5E6C8',
+                        'parchment-dark': '#E0CB9E',
+                        crimson: '#8B0000',
+                        'andor-red': '#A31C1C',
+                        'andor-gold': '#E1A928',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        'cinzel-dec': ['Cinzel Decorative', 'serif'],
+                        marcellus: ['Marcellus', 'serif'],
+                    },
+                    backgroundImage: {
+                        'radial-glow': 'radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%)',
+                        'starry-night': 'radial-gradient(circle at 50% 20%, #1A1F3A 0%, #0B0D1B 80%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Fantasy Frame & Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D1B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #252B48;
+            border: 1px solid #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9A7B1C;
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25), inset 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .gold-text-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .parchment-card {
+            background: linear-gradient(135deg, rgba(245, 230, 200, 0.95) 0%, rgba(224, 203, 158, 0.9) 100%);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+        }
+
+        .ornate-border {
+            position: relative;
+            border: 2px solid #D4AF37;
+        }
+        .ornate-border::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            pointer-events: none;
+        }
+
+        /* Animated stars bg */
+        .stars-bg {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-night text-parchment font-marcellus antialiased selection:bg-gold selection:text-night min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- Stars Overlay -->
+    <div class="fixed inset-0 stars-bg pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-night/90 backdrop-blur-md border-b border-gold/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border-2 border-gold flex items-center justify-center bg-night-light group-hover:border-gold-light group-hover:scale-105 transition-all">
+                    <!-- Serpent & Wheel SVG Icon -->
+                    <svg class="w-6 h-6 text-gold group-hover:text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-linecap="round" stroke-dasharray="2 2" />
+                        <path d="M12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12" stroke="currentColor" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel-dec font-bold text-xl sm:text-2xl text-gold tracking-widest gold-text-glow">WESTLANDS</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-gold/60 font-cinzel -mt-1">The Wheel Weaves</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-cinzel text-sm font-semibold tracking-wider">
+                <a href="#realm" class="text-parchment/80 hover:text-gold transition-colors hover:border-b hover:border-gold pb-1">The Realm</a>
+                <a href="#two-rivers" class="text-parchment/80 hover:text-gold transition-colors hover:border-b hover:border-gold pb-1">Two Rivers</a>
+                <a href="#andor" class="text-parchment/80 hover:text-gold transition-colors hover:border-b hover:border-gold pb-1">Queen's Realm</a>
+                <a href="#archives" class="text-parchment/80 hover:text-gold transition-colors hover:border-b hover:border-gold pb-1">Archives</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:block">
+                <a href="#join" class="px-5 py-2.5 rounded border border-gold/60 bg-gold/10 text-gold font-cinzel font-semibold text-xs tracking-widest hover:bg-gold hover:text-night transition-all duration-300 shadow-md hover:shadow-gold/20">
+                    JOIN THE JOURNEY
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-gold hover:text-gold-light focus:outline-none p-2" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-night-light/95 border-b border-gold/30 px-6 py-6 font-cinzel space-y-4 text-center">
+            <a href="#realm" class="block text-parchment hover:text-gold py-2 border-b border-night-border">The Realm</a>
+            <a href="#two-rivers" class="block text-parchment hover:text-gold py-2 border-b border-night-border">Two Rivers</a>
+            <a href="#andor" class="block text-parchment hover:text-gold py-2 border-b border-night-border">Queen's Realm</a>
+            <a href="#archives" class="block text-parchment hover:text-gold py-2 border-b border-night-border">Archives</a>
+            <a href="#join" class="inline-block mt-2 px-6 py-2.5 rounded border border-gold bg-gold/10 text-gold text-xs tracking-widest">JOIN THE JOURNEY</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="realm" class="relative z-10 py-12 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        
+        <!-- Hero Text -->
+        <div class="flex-1 text-center lg:text-left space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-gold/5 text-gold text-xs font-cinzel tracking-widest uppercase">
+                <i class="fa-solid fa-compass text-xs"></i> Unfold The Tapestry of the Third Age
+            </div>
+            
+            <h1 class="font-cinzel-dec text-3xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark leading-tight">
+                Step Into <br class="hidden sm:inline"/>The Westlands
+            </h1>
+
+            <p class="text-base sm:text-lg text-parchment/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                From the quiet hamlets of the <strong class="text-gold font-semibold">Two Rivers</strong> to the glittering gilded towers of <strong class="text-gold font-semibold">Caemlyn in Andor</strong>. Explore the lore, legends, and prophesied turnings of the Wheel.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#explore" class="px-8 py-3.5 rounded ornate-border bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-night font-cinzel font-bold text-sm tracking-widest hover:brightness-110 transition-all shadow-lg hover:shadow-gold/30 text-center">
+                    BEGIN THE LEGEND
+                </a>
+                <a href="#andor" class="px-8 py-3.5 rounded border border-gold/40 hover:border-gold bg-night-light/60 text-parchment font-cinzel font-semibold text-sm tracking-widest hover:bg-gold/10 transition-all text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-crown text-gold"></i> Explore Regions
+                </a>
+            </div>
+
+            <!-- Quote Banner -->
+            <div class="pt-6 border-t border-gold/20 mt-8 italic text-xs sm:text-sm text-parchment/60 font-serif">
+                "The Wheel of Time turns, and Ages come and pass, leaving memories that become legend. Legend fades to myth, and even myth is long forgotten when the Age that gave it birth comes again."
+            </div>
+        </div>
+
+        <!-- Hero Image (Cover Art Showcase) -->
+        <div class="flex-1 w-full max-w-md lg:max-w-none flex justify-center">
+            <div class="relative group">
+                <!-- Background Ambient Glow -->
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-gold via-andor-gold to-gold-dark rounded-xl blur-lg opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                
+                <!-- Ornate Frame Wrapper -->
+                <div class="relative p-3 sm:p-4 bg-night-light border-2 border-gold rounded-xl shadow-2xl gold-border-glow">
+                    <!-- Corner Flourishes -->
+                    <div class="absolute top-1 left-1 w-4 h-4 border-t-2 border-l-2 border-gold"></div>
+                    <div class="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-gold"></div>
+                    <div class="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-gold"></div>
+                    <div class="absolute bottom-1 right-1 w-4 h-4 border-b-2 border-r-2 border-gold"></div>
+
+                    <!-- Attached Eye of the World Cover Image -->
+                    <img 
+                        src="eye_of_the_world.jpg" 
+                        alt="The Eye of the World - Book One of The Wheel of Time" 
+                        class="w-full max-w-[380px] h-auto object-cover rounded shadow-inner mx-auto border border-gold/30 hover:scale-[1.01] transition-transform duration-500"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x600/14182E/D4AF37?text=The+Eye+of+the+World';"
+                    />
+
+                    <!-- Book Caption Tag -->
+                    <div class="mt-3 text-center">
+                        <span class="font-cinzel text-xs text-gold tracking-widest uppercase block">The Eye of the World</span>
+                        <span class="text-[10px] text-parchment/60 italic">Book One of The Wheel of Time • By Robert Jordan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Region Explorer / Interactive Tabs Section -->
+    <section id="explore" class="relative z-10 py-16 bg-night-light/50 border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="font-cinzel-dec text-2xl sm:text-4xl font-bold text-gold mb-3 gold-text-glow">Chronicles of the Realms</h2>
+                <p class="text-parchment/70 text-sm sm:text-base">Select a domain below to delve into its unique history, culture, and power within the Westlands.</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex p-1.5 rounded-lg bg-night border border-gold/30 gap-2">
+                    <button id="tabTwoRivers" onclick="switchTab('tworivers')" class="px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all bg-gold text-night shadow">
+                        <i class="fa-solid fa-tree mr-2"></i> The Two Rivers
+                    </button>
+                    <button id="tabAndor" onclick="switchTab('andor')" class="px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all text-parchment/70 hover:text-gold">
+                        <i class="fa-solid fa-shield-halved mr-2"></i> Realm of Andor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content: Two Rivers -->
+            <div id="contentTwoRivers" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="parchment-card text-night p-6 rounded-lg border-2 border-gold-dark/40 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl text-night"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="text-crimson text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">Emond's Field</div>
+                    <h3 class="font-cinzel text-xl font-bold text-night mb-3">Longbows & Two Rivers Wool</h3>
+                    <p class="text-xs sm:text-sm text-night/80 leading-relaxed mb-4">
+                        A isolated realm known for sturdy wool, sweet Two Rivers tabac, and archers wielding deadly yew longbows capable of felling Shadowspawn at extreme ranges.
+                    </p>
+                    <ul class="text-xs text-night/70 space-y-1.5 font-sans border-t border-night/10 pt-3">
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Towns:</strong> Emond's Field, Watch Hill, Deven Ride</li>
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Governance:</strong> Women's Circle & Village Council</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="parchment-card text-night p-6 rounded-lg border-2 border-gold-dark/40 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl text-night"><i class="fa-solid fa-scroll"></i></div>
+                    <div class="text-crimson text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">Ancient Echoes</div>
+                    <h3 class="font-cinzel text-xl font-bold text-night mb-3">The Blood of Manetheren</h3>
+                    <p class="text-xs sm:text-sm text-night/80 leading-relaxed mb-4">
+                        Though its inhabitants believe themselves simple farmers, the old blood of the fallen kingdom of Manetheren runs pure and stubborn through their veins.
+                    </p>
+                    <ul class="text-xs text-night/70 space-y-1.5 font-sans border-t border-night/10 pt-3">
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Motto:</strong> "We weep for what is lost..."</li>
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Legacy:</strong> Key figures in the Last Battle</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="parchment-card text-night p-6 rounded-lg border-2 border-gold-dark/40 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl text-night"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="text-crimson text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">Bel Tine & Festivals</div>
+                    <h3 class="font-cinzel text-xl font-bold text-night mb-3">Tradition & Lore</h3>
+                    <p class="text-xs sm:text-sm text-night/80 leading-relaxed mb-4">
+                        Life centers around seasonal festivals like Bel Tine, spring pole dances, gleemen tales, and the watchful guidance of the local Wisdom.
+                    </p>
+                    <ul class="text-xs text-night/70 space-y-1.5 font-sans border-t border-night/10 pt-3">
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Notable Figure:</strong> Nynaeve al'Meara (Wisdom)</li>
+                        <li><i class="fa-solid fa-check text-crimson mr-2"></i><strong>Symbol:</strong> The Red Wolf & White Eagle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Content: Andor (Hidden by Default) -->
+            <div id="contentAndor" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gradient-to-br from-andor-red/20 to-night-light p-6 rounded-lg border-2 border-andor-gold/50 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="text-andor-gold text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">The Royal Capital</div>
+                    <h3 class="font-cinzel text-xl font-bold text-gold-light mb-3">Caemlyn - The White City</h3>
+                    <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed mb-4">
+                        One of the grandest cities in the Westlands, famous for its brilliant white stone walls, royal palaces, and the Royal Guard dressed in scarlet and gold.
+                    </p>
+                    <ul class="text-xs text-parchment/70 space-y-1.5 font-sans border-t border-gold/20 pt-3">
+                        <li><i class="fa-solid fa-shield text-andor-gold mr-2"></i><strong>Banner:</strong> Golden Lion on a Field of Red</li>
+                        <li><i class="fa-solid fa-shield text-andor-gold mr-2"></i><strong>Structure:</strong> The Inner & Outer Cities</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gradient-to-br from-andor-red/20 to-night-light p-6 rounded-lg border-2 border-andor-gold/50 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="text-andor-gold text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">Matriarchal Rule</div>
+                    <h3 class="font-cinzel text-xl font-bold text-gold-light mb-3">The Queen of Andor</h3>
+                    <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed mb-4">
+                        By ancient law, Andor is ruled solely by a Queen. The eldest daughter is named Daughter-Heir and trained in Tar Valon by the Aes Sedai.
+                    </p>
+                    <ul class="text-xs text-parchment/70 space-y-1.5 font-sans border-t border-gold/20 pt-3">
+                        <li><i class="fa-solid fa-crown text-andor-gold mr-2"></i><strong>Ruler:</strong> Queen Morgase Trakand</li>
+                        <li><i class="fa-solid fa-crown text-andor-gold mr-2"></i><strong>First Sword:</strong> Commander of the Forces</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gradient-to-br from-andor-red/20 to-night-light p-6 rounded-lg border-2 border-andor-gold/50 relative overflow-hidden group hover:-translate-y-1 transition-transform">
+                    <div class="text-andor-gold text-sm font-cinzel font-bold mb-1 uppercase tracking-wider">Military Might</div>
+                    <h3 class="font-cinzel text-xl font-bold text-gold-light mb-3">The Queen's Guard</h3>
+                    <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed mb-4">
+                        Highly disciplined cavalry and infantry stationed across key roads from Baerlon to Four Kings, safeguarding commerce and order.
+                    </p>
+                    <ul class="text-xs text-parchment/70 space-y-1.5 font-sans border-t border-gold/20 pt-3">
+                        <li><i class="fa-solid fa-chess-knight text-andor-gold mr-2"></i><strong>Key Outposts:</strong> Baerlon, Whitebridge</li>
+                        <li><i class="fa-solid fa-chess-knight text-andor-gold mr-2"></i><strong>Alliances:</strong> Tied closely with Tar Valon</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Archives / Lore Feature -->
+    <section id="archives" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left Info Block -->
+            <div class="space-y-6">
+                <span class="text-xs font-cinzel text-gold tracking-widest uppercase border-b border-gold/40 pb-1">Historical Archives</span>
+                <h2 class="font-cinzel-dec text-3xl sm:text-4xl font-bold text-parchment">The Dragon Reborn & The Pattern</h2>
+                <p class="text-parchment/80 text-sm sm:text-base leading-relaxed">
+                    The Wheel of Time weaves as the Wheel wills. As the Dark One's shadow reaches from Shayol Ghul, young heroes from Emond's Field are swept into a destiny that will either save the Westlands or break the world anew.
+                </p>
+
+                <!-- Interactive Accordion -->
+                <div class="space-y-3 pt-2">
+                    <div class="border border-gold/30 rounded bg-night-light p-4">
+                        <button onclick="toggleAccordion(1)" class="w-full flex justify-between items-center text-left font-cinzel text-gold font-bold text-sm">
+                            <span><i class="fa-solid fa-sun mr-2"></i> The One Power & Aes Sedai</span>
+                            <i id="accIcon1" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                        </button>
+                        <div id="accContent1" class="hidden mt-3 text-xs sm:text-sm text-parchment/70 leading-relaxed border-t border-gold/10 pt-3">
+                            Divided into <em>Saidar</em> (the female half) and <em>Saidin</em> (the male half). Controlled by the women of the White Tower in Tar Valon.
+                        </div>
+                    </div>
+
+                    <div class="border border-gold/30 rounded bg-night-light p-4">
+                        <button onclick="toggleAccordion(2)" class="w-full flex justify-between items-center text-left font-cinzel text-gold font-bold text-sm">
+                            <span><i class="fa-solid fa-mask mr-2"></i> Shadowspawn & Trollocs</span>
+                            <i id="accIcon2" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                        </button>
+                        <div id="accContent2" class="hidden mt-3 text-xs sm:text-sm text-parchment/70 leading-relaxed border-t border-gold/10 pt-3">
+                            Monstrous amalgams engineered in the Age of Legends, commanded by Fades (Myrddraal) and serving the Shadow.
+                        </div>
+                    </div>
+
+                    <div class="border border-gold/30 rounded bg-night-light p-4">
+                        <button onclick="toggleAccordion(3)" class="w-full flex justify-between items-center text-left font-cinzel text-gold font-bold text-sm">
+                            <span><i class="fa-solid fa-feather mr-2"></i> Gleemen & Travelling Bands</span>
+                            <i id="accIcon3" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                        </button>
+                        <div id="accContent3" class="hidden mt-3 text-xs sm:text-sm text-parchment/70 leading-relaxed border-t border-gold/10 pt-3">
+                            Wandering bards clad in cloak of colorful patches who carry news, songs, and ancient stories across kingdom borders.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Banner / Map Highlight -->
+            <div class="parchment-card p-8 rounded-xl border-2 border-gold text-night relative">
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-night text-gold flex items-center justify-center border-2 border-gold text-2xl shadow-md">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="font-cinzel-dec text-2xl font-bold">Register of the Westlands</h3>
+                    <p class="text-xs sm:text-sm text-night/80 max-w-sm mx-auto">
+                        Join our archive community to receive dispatch updates on lore, chapter analyses, and realm maps.
+                    </p>
+
+                    <!-- Form -->
+                    <form id="joinForm" onsubmit="handleFormSubmit(event)" class="space-y-3 pt-2 text-left">
+                        <div>
+                            <label class="block text-xs font-cinzel font-bold text-night/90 mb-1">Your Name / Title</label>
+                            <input type="text" required placeholder="e.g. Matrim of Emond's Field" class="w-full px-3 py-2 bg-parchment/60 border border-gold-dark/50 rounded text-sm text-night placeholder-night/40 focus:outline-none focus:ring-2 focus:ring-gold-dark">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-cinzel font-bold text-night/90 mb-1">Pigeon Address (Email)</label>
+                            <input type="email" required placeholder="traveler@westlands.com" class="w-full px-3 py-2 bg-parchment/60 border border-gold-dark/50 rounded text-sm text-night placeholder-night/40 focus:outline-none focus:ring-2 focus:ring-gold-dark">
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-night hover:bg-night-light text-gold font-cinzel font-bold text-xs tracking-widest rounded border border-gold transition-colors shadow">
+                            SIGN THE REGISTER
+                        </button>
+                    </form>
+
+                    <!-- Feedback message -->
+                    <div id="formFeedback" class="hidden p-3 bg-andor-red/10 border border-andor-red/40 rounded text-xs text-night font-bold">
+                        <i class="fa-solid fa-check-circle text-andor-red mr-1"></i> You have been recorded in the archives of Westlands.com!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="join" class="bg-night border-t border-gold/30 pt-12 pb-8 relative z-10 text-xs text-parchment/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            
+            <!-- Ornate Divider -->
+            <div class="flex items-center justify-center gap-4 text-gold/40">
+                <div class="h-px bg-gold/30 flex-1 max-w-xs"></div>
+                <i class="fa-solid fa-ankh text-sm"></i>
+                <div class="h-px bg-gold/30 flex-1 max-w-xs"></div>
+            </div>
+
+            <!-- Links -->
+            <div class="flex flex-wrap justify-center gap-6 font-cinzel text-parchment/80 text-xs">
+                <a href="#realm" class="hover:text-gold transition-colors">The Realm</a>
+                <a href="#two-rivers" class="hover:text-gold transition-colors">Two Rivers</a>
+                <a href="#andor" class="hover:text-gold transition-colors">Andor Kingdom</a>
+                <a href="#archives" class="hover:text-gold transition-colors">Archives</a>
+            </div>
+
+            <!-- Disclaimer -->
+            <p class="max-w-xl mx-auto text-[11px] leading-relaxed text-parchment/50">
+                Westlands.com is a fan homage to <em>The Wheel of Time</em> series created by Robert Jordan and finished by Brandon Sanderson. Cover art shown is from <em>The Eye of the World</em>.
+            </p>
+
+            <div class="text-[10px] text-gold/50 font-cinzel">
+                &copy; 2026 Westlands.com • "There are no beginnings or endings to the turning of the Wheel of Time."
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            const tabTR = document.getElementById('tabTwoRivers');
+            const tabAndor = document.getElementById('tabAndor');
+            const contentTR = document.getElementById('contentTwoRivers');
+            const contentAndor = document.getElementById('contentAndor');
+
+            if (tab === 'tworivers') {
+                tabTR.className = 'px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all bg-gold text-night shadow';
+                tabAndor.className = 'px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all text-parchment/70 hover:text-gold';
+                contentTR.classList.remove('hidden');
+                contentAndor.classList.add('hidden');
+            } else {
+                tabAndor.className = 'px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all bg-gold text-night shadow';
+                tabTR.className = 'px-5 py-2.5 rounded-md font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-all text-parchment/70 hover:text-gold';
+                contentAndor.classList.remove('hidden');
+                contentTR.classList.add('hidden');
+            }
+        }
+
+        // Accordion Toggle Logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(`accContent${id}`);
+            const icon = document.getElementById(`accIcon${id}`);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            const form = document.getElementById('joinForm');
+            feedback.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
