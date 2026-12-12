@@ -37,7 +37,7 @@ The merged solution must seamlessly integrate Cisco networking (EIGRP, Single-Ar
 | :--- | :--- | :--- |
 | **1** | Project Documentation | Network and Project Documentation submitted |
 | **2** | Network Device Configs | IOS configs for the devices |
-| **3** | Domain and Network Topology | Self-explanatory; using draw.io |
+| **3** | Domain and Network Topology | Topology diagrams of the network at the logical and physical level. Also includes the domain topology. |
 | **4** | Website Files |  Mock HTML files for the DMZ web server and for each of the domains internal websites|
 | **5** | Python testing Scripts | Python scripts for ping testing |
 | **6** | Screenshots and Vidoes | Screenshots and videos of the tests / proofs |
