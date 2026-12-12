@@ -17,10 +17,6 @@
 
 This project simulates a corporate merger between **Westlands.com** (sites in *Andor* and *Two Rivers*) and **Eastern.net** (*Toman Head*), uniting their IT infrastructure into a single, resilient, and secure hybrid enterprise environment.
 
-## Project Scenario: Enterprise Merger Infrastructure
-
-This project simulates a corporate merger between **Westlands.com** (sites in *Andor* and *Two Rivers*) and **Eastern.net** (*Toman Head*), uniting their IT infrastructure into a single, resilient, and secure hybrid enterprise environment.
-
 ### Guidelines
 The lab build must be treated as a live production environment, accounting for potential link and hardware (hard drive) failures. Designs are validated in **GNS3** prior to physical rack deployment (Cisco Packet Tracer is strictly prohibited), culminating in a live prototype demonstration on physical equipment. Security hardening and Group Policies must align with the **ASD Essential Eight** (minimum three compliant GPOs) and the **Australian Information Security Manual (ISM)**, while project governance is managed through the Group Discussion Forum (GDF) under a team Code of Conduct based on the **ACS Code of Ethics** and WHS legislation.
 
@@ -29,4 +25,3 @@ The physical and virtual topology is built around five enterprise Cisco routers 
 
 ### Requirements
 The merged solution must seamlessly integrate Cisco networking (EIGRP, Single-Area OSPF/OSPFv3, inter-domain eBGP peering, SVIs, and PAT/Static NAT) with a multi-domain Windows Server Active Directory environment. Key identity and service deliverables include a two-way transitive trust, Global Catalog placement, AD Sites and Services replication, cross-domain DNS resolution, Single Sign-On (SSO), fault-tolerant DFS file services (`HERID_FEL`), and **WSUS** patch management. Finally, the deployment requires centralized traffic monitoring and telemetry (Syslog, SNMP, and NetFlow/LibreNMS across the Enterprise Edge), a proposed enterprise communication and antivirus solution, and comprehensive technical documentation containing topology diagrams, rack cabling photos, and test verification logs.
-```[cite: 1, 2]
