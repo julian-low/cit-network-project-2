@@ -28,3 +28,19 @@ The physical and virtual topology is built around five enterprise Cisco routers 
 
 ### Requirements
 The merged solution must seamlessly integrate Cisco networking (EIGRP, Single-Area OSPF/OSPFv3, inter-domain eBGP peering, SVIs, and PAT/Static NAT) with a multi-domain Windows Server Active Directory environment. Key identity and service deliverables include a two-way transitive trust, Global Catalog placement, AD Sites and Services replication, cross-domain DNS resolution, Single Sign-On (SSO), fault-tolerant DFS file services (`HERID_FEL`), and **WSUS** patch management. Finally, the deployment requires centralized traffic monitoring and telemetry (Syslog, SNMP, and NetFlow/LibreNMS across the Enterprise Edge), a proposed enterprise communication and antivirus solution, and comprehensive technical documentation containing topology diagrams, rack cabling photos, and test verification logs.
+
+---
+
+## Folder Structure
+
+| Folder | Name | Description |
+| :--- | :--- | :--- |
+| **1** | Project Documentation | Network and Project Documentation submitted |
+| **2** | Network Device Configs | IOS configs for the devices |
+| **3** | Domain and Network Topology | Self-explanatory; using draw.io |
+| **4** | Website Files |  Mock HTML files for the DMZ web server and for each of the domains internal websites|
+| **5** | Python testing Scripts | Python scripts for ping testing |
+| **6** | Screenshots and Vidoes | Screenshots and videos of the tests / proofs |
+| **7** | Project Management | Documents and spreadsheets relating the project management |
+| **8** | Lab Photos | Photos of us working in the lab (no faces) |
+| **9** | Final Presentation | Slide Deck / handouts of the final presentation |
