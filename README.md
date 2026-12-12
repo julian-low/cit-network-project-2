@@ -17,6 +17,9 @@
 
 This project simulates a corporate merger between **Westlands.com** (sites in *Andor* and *Two Rivers*) and **Eastern.net** (*Toman Head*), uniting their IT infrastructure into a single, resilient, and secure hybrid enterprise environment.
 
+<img width="534" height="331" alt="image" src="https://github.com/user-attachments/assets/5ed6a2ec-c153-42f0-bc36-be499b152080" />
+
+
 ### Guidelines
 The lab build must be treated as a live production environment, accounting for potential link and hardware (hard drive) failures. Designs are validated in **GNS3** prior to physical rack deployment (Cisco Packet Tracer is strictly prohibited), culminating in a live prototype demonstration on physical equipment. Security hardening and Group Policies must align with the **ASD Essential Eight** (minimum three compliant GPOs) and the **Australian Information Security Manual (ISM)**, while project governance is managed through the Group Discussion Forum (GDF) under a team Code of Conduct based on the **ACS Code of Ethics** and WHS legislation.
 
